@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koravi Developers | Hubli's Premier Real Estate</title>
+    <meta name="description" content="Koravi Developers & Builders. Defining the skyline of Hubli-Dharwad since 2011. Premium plots and luxury construction.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'luxury-black': '#0a0a0a',
+                        'luxury-dark': '#111111',
+                        'luxury-gold': '#D4AF37',
+                        'luxury-gray': '#888888',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    letterSpacing: {
+                        'ultra': '0.3em',
+                    },
+                    animation: {
+                        'slow-pan': 'pan 20s ease-in-out infinite alternate',
+                        'fade-in': 'fadeIn 1.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        pan: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: 0 },
+                            '100%': { opacity: 1 },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom "Kumara" Style Utilities */
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Mix Blend Mode for Navbar visibility on all backgrounds */
+        .mix-blend-nav {
+            mix-blend-mode: difference;
+            color: white;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+        }
+
+        /* Parallax Image Container */
+        .img-container {
+            overflow: hidden;
+        }
+        .img-parallax {
+            transition: transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .img-container:hover .img-parallax {
+            transform: scale(1.05);
+        }
+
+        /* Typography Reveal Animation */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Line Drawing Animation */
+        .draw-line {
+            width: 0;
+            height: 1px;
+            background-color: rgba(255,255,255,0.2);
+            transition: width 1.5s ease-in-out;
+        }
+        .draw-line.active {
+            width: 100%;
+        }
+
+        /* Video Background Overlay */
+        .video-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="fixed top-0 w-full z-50 py-8 px-6 md:px-12 flex justify-between items-center mix-blend-nav">
+        <a href="#" class="uppercase tracking-ultra font-sans text-xs md:text-sm font-bold z-50">
+            Koravi Developers
+        </a>
+
+        <button class="uppercase tracking-ultra font-sans text-xs md:text-sm font-bold group flex items-center gap-4 z-50" onclick="toggleMenu()">
+            <span class="group-hover:mr-2 transition-all duration-300">Menu</span>
+            <div class="space-y-1.5">
+                <div class="w-8 h-[1px] bg-white group-hover:w-6 transition-all duration-300"></div>
+                <div class="w-8 h-[1px] bg-white"></div>
+            </div>
+        </button>
+    </nav>
+
+    <div id="fs-menu" class="fixed inset-0 bg-luxury-black z-40 transform translate-x-full transition-transform duration-700 ease-in-out flex flex-col justify-center items-center">
+        <div class="flex flex-col gap-8 text-center">
+            <a href="#about" class="font-serif text-5xl md:text-6xl text-white hover:text-luxury-gold transition-colors italic" onclick="toggleMenu()">The Legacy</a>
+            <a href="#projects" class="font-serif text-5xl md:text-6xl text-white hover:text-luxury-gold transition-colors italic" onclick="toggleMenu()">The Collection</a>
+            <a href="#services" class="font-serif text-5xl md:text-6xl text-white hover:text-luxury-gold transition-colors italic" onclick="toggleMenu()">Expertise</a>
+            <a href="#contact" class="font-serif text-5xl md:text-6xl text-white hover:text-luxury-gold transition-colors italic" onclick="toggleMenu()">Inquire</a>
+        </div>
+        <div class="absolute bottom-10 left-0 w-full text-center text-luxury-gray text-xs tracking-ultra uppercase">
+            Hubli • Dharwad • Karnataka
+        </div>
+    </div>
+
+    <header class="relative w-full h-screen flex flex-col justify-center items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2053&auto=format&fit=crop" 
+                 alt="Luxury Real Estate" 
+                 class="w-full h-full object-cover animate-slow-pan opacity-60">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-6">
+            <p class="text-xs md:text-sm font-sans tracking-ultra uppercase mb-6 animate-fade-in text-gray-300">
+                Est. 2011 • Hubli, Karnataka
+            </p>
+            <h1 class="font-serif text-6xl md:text-8xl lg:text-9xl text-white leading-none mb-6 animate-fade-in">
+                Koravi <br> <span class="italic font-light text-gray-300">Developers</span>
+            </h1>
+            <p class="font-sans text-xs md:text-sm tracking-widest uppercase text-white/80 max-w-md mx-auto mt-8 animate-fade-in border-t border-white/20 pt-8">
+                Designed for Comfort.<br>Built for a Lifetime.
+            </p>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white mix-blend-difference flex flex-col items-center gap-4 animate-fade-in">
+            <span class="text-[10px] tracking-ultra uppercase">Explore</span>
+            <div class="w-[1px] h-16 bg-white/50"></div>
+        </div>
+    </header>
+
+    <section class="py-32 bg-luxury-black px-6 md:px-20 border-b border-white/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-16 text-center md:text-left">
+            <div class="reveal-up">
+                <span class="block font-serif text-6xl text-luxury-gold mb-2">24+</span>
+                <span class="text-xs font-sans tracking-ultra uppercase text-gray-400">Projects Completed</span>
+            </div>
+            <div class="reveal-up" style="transition-delay: 0.2s;">
+                <span class="block font-serif text-6xl text-luxury-gold mb-2">3000</span>
+                <span class="text-xs font-sans tracking-ultra uppercase text-gray-400">Plots Developed</span>
+            </div>
+            <div class="reveal-up" style="transition-delay: 0.4s;">
+                <span class="block font-serif text-6xl text-luxury-gold mb-2">2960</span>
+                <span class="text-xs font-sans tracking-ultra uppercase text-gray-400">Happy Families</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 md:py-48 px-6 md:px-20 bg-luxury-black relative">
+        <div class="max-w-5xl mx-auto text-center md:text-left">
+            <div class="reveal-up">
+                <h2 class="font-serif text-4xl md:text-6xl leading-tight mb-12 text-gray-200">
+                    "We don't just build structures.<br>
+                    <span class="italic text-luxury-gold">We craft legacies."</span>
+                </h2>
+                <div class="flex flex-col md:flex-row gap-12 text-gray-400 font-sans font-light text-sm leading-relaxed tracking-wide">
+                    <p class="md:w-1/2">
+                        For over a decade, Koravi Developers has redefined the landscape of Hubli-Dharwad. We believe that owning land is not just an investment; it is the ultimate expression of freedom.
+                    </p>
+                    <p class="md:w-1/2">
+                        Our philosophy is simple: Transparency, Speed, and Uncompromising Quality. From hassle-free documentation to layout development that respects nature, we handle the complexities so you can embrace the future.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="bg-luxury-dark py-32 px-6 md:px-12">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="mb-20 flex items-end justify-between border-b border-white/10 pb-8 reveal-up">
+                <h3 class="font-serif text-5xl text-white">The Collection</h3>
+                <span class="text-xs font-sans tracking-ultra uppercase text-gray-500 hidden md:block">Current & Upcoming</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 mb-32 items-center group">
+                <div class="img-container h-[500px] lg:h-[700px] w-full relative reveal-up">
+                    <img src="https://images.unsplash.com/photo-1506146332389-18140dc7b2fb?q=80&w=2564&auto=format&fit=crop" 
+                         alt="Koravi Green City" 
+                         class="w-full h-full object-cover img-parallax grayscale group-hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-all duration-700"></div>
+                </div>
+                <div class="reveal-up">
+                    <span class="text-luxury-gold text-xs tracking-ultra uppercase mb-4 block">Dharwad-Bailhongal Road</span>
+                    <h4 class="font-serif text-5xl md:text-6xl mb-6 group-hover:translate-x-4 transition-transform duration-500">Koravi <span class="italic font-light">Green City</span></h4>
+                    <p class="text-gray-400 font-sans text-sm font-light mb-8 max-w-md">
+                        A premium NA + KJP playing garden layout designed for sustainable living. Featuring 18M wide roads and lush plantation.
+                    </p>
+                    <ul class="text-xs text-gray-500 font-sans tracking-widest space-y-2 mb-8 uppercase">
+                        <li>• 30x40 & 30x50 Sq.ft Plots</li>
+                        <li>• Hill View Landscape</li>
+                        <li>• Underground Drainage</li>
+                    </ul>
+                    <a href="#contact" class="inline-block border-b border-white pb-1 text-xs uppercase tracking-ultra hover:text-luxury-gold hover:border-luxury-gold transition-colors">View Details</a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 mb-32 items-center group">
+                <div class="order-2 lg:order-1 lg:text-right reveal-up">
+                    <span class="text-luxury-gold text-xs tracking-ultra uppercase mb-4 block">Sai Nagar to Hebballi</span>
+                    <h4 class="font-serif text-5xl md:text-6xl mb-6 group-hover:-translate-x-4 transition-transform duration-500">Royal <span class="italic font-light">Estate Phase I</span></h4>
+                    <p class="text-gray-400 font-sans text-sm font-light mb-8 max-w-md ml-auto">
+                        Urban connectivity meets serene living. A master-planned community with 30ft wide roads and state-of-the-art security infrastructure.
+                    </p>
+                    <ul class="text-xs text-gray-500 font-sans tracking-widest space-y-2 mb-8 uppercase">
+                        <li>• NA + KJP Approved</li>
+                        <li>• 24x7 Security & CCTV</li>
+                        <li>• LED Street Lighting</li>
+                    </ul>
+                    <a href="#contact" class="inline-block border-b border-white pb-1 text-xs uppercase tracking-ultra hover:text-luxury-gold hover:border-luxury-gold transition-colors">View Details</a>
+                </div>
+                <div class="order-1 lg:order-2 img-container h-[500px] lg:h-[700px] w-full relative reveal-up">
+                    <img src="https://images.unsplash.com/photo-1542889601-399c4f3a8402?q=80&w=2070&auto=format&fit=crop" 
+                         alt="Royal Estate" 
+                         class="w-full h-full object-cover img-parallax grayscale group-hover:grayscale-0 transition-all duration-700">
+                     <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-all duration-700"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-32 bg-luxury-black text-white px-6 md:px-20">
+        <div class="max-w-6xl mx-auto">
+            <h3 class="font-serif text-4xl mb-16 text-center reveal-up">Our Expertise</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 border-t border-b border-white/10">
+                <div class="py-12 md:px-12 text-center group hover:bg-white/5 transition-colors duration-500 reveal-up">
+                    <i data-lucide="map" class="w-8 h-8 mx-auto mb-6 text-luxury-gold"></i>
+                    <h4 class="font-serif text-2xl mb-4">Layout Development</h4>
+                    <p class="text-xs text-gray-500 font-sans uppercase tracking-widest leading-relaxed">
+                        Precision planning. <br>Vastu Compliant. <br>Smart Infrastructure.
+                    </p>
+                </div>
+                
+                <div class="py-12 md:px-12 text-center group hover:bg-white/5 transition-colors duration-500 reveal-up" style="transition-delay: 0.2s;">
+                    <i data-lucide="file-check" class="w-8 h-8 mx-auto mb-6 text-luxury-gold"></i>
+                    <h4 class="font-serif text-2xl mb-4">Documentation</h4>
+                    <p class="text-xs text-gray-500 font-sans uppercase tracking-widest leading-relaxed">
+                        Zero Hassle. <br>100% Transparency. <br>Legal Clearance.
+                    </p>
+                </div>
+
+                <div class="py-12 md:px-12 text-center group hover:bg-white/5 transition-colors duration-500 reveal-up" style="transition-delay: 0.4s;">
+                    <i data-lucide="landmark" class="w-8 h-8 mx-auto mb-6 text-luxury-gold"></i>
+                    <h4 class="font-serif text-2xl mb-4">Financial Ease</h4>
+                    <p class="text-xs text-gray-500 font-sans uppercase tracking-widest leading-relaxed">
+                        Easy EMI Options. <br>Bank Loan Support. <br>Budget Friendly.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 px-6 md:px-20 bg-white text-luxury-black relative">
+        <div class="max-w-screen-xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20">
+            <div class="reveal-up">
+                <span class="text-xs font-sans tracking-ultra uppercase text-gray-500 mb-6 block">Get in Touch</span>
+                <h3 class="font-serif text-6xl md:text-8xl mb-12">Acquire Your <br><span class="italic text-gray-400">Piece of Earth</span></h3>
+                
+                <div class="space-y-8 font-sans text-sm font-medium tracking-wide">
+                    <div>
+                        <p class="text-gray-400 text-xs uppercase tracking-ultra mb-2">Visit</p>
+                        <p>Koravi Developers & Builders<br>Koravi Building, New Cotton Market,<br>Hubballi, Karnataka 580-029</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-400 text-xs uppercase tracking-ultra mb-2">Talk</p>
+                        <a href="tel:+919740688903" class="hover:text-luxury-gold transition-colors">+91 974-068-8903</a><br>
+                        <a href="mailto:info@koravidevelopers.com" class="hover:text-luxury-gold transition-colors">info@koravidevelopers.com</a>
+                    </div>
+                </div>
+                
+                <div class="flex gap-6 mt-12">
+                    <a href="#" class="text-luxury-black hover:text-luxury-gold transition-colors"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="text-luxury-black hover:text-luxury-gold transition-colors"><i data-lucide="facebook"></i></a>
+                    <a href="#" class="text-luxury-black hover:text-luxury-gold transition-colors"><i data-lucide="linkedin"></i></a>
+                </div>
+            </div>
+
+            <div class="flex flex-col justify-center reveal-up">
+                <form class="space-y-12">
+                    <div class="border-b border-gray-300 pb-2 group">
+                        <input type="text" placeholder="Name" class="w-full outline-none text-xl font-serif placeholder-gray-400 bg-transparent py-2 group-focus-within:placeholder-gray-600 transition-colors">
+                    </div>
+                    <div class="border-b border-gray-300 pb-2 group">
+                        <input type="tel" placeholder="Phone" class="w-full outline-none text-xl font-serif placeholder-gray-400 bg-transparent py-2 group-focus-within:placeholder-gray-600 transition-colors">
+                    </div>
+                    <div class="border-b border-gray-300 pb-2 group">
+                        <select class="w-full outline-none text-xl font-serif text-gray-600 bg-transparent py-2">
+                            <option>Interested in Koravi Green City</option>
+                            <option>Interested in Royal Estate</option>
+                            <option>General Inquiry</option>
+                        </select>
+                    </div>
+                    <button type="button" class="bg-luxury-black text-white px-10 py-4 font-sans text-xs uppercase tracking-ultra hover:bg-luxury-gold transition-colors duration-500 w-full md:w-auto">
+                        Request Callback
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-luxury-black text-white py-12 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-[10px] font-sans tracking-ultra uppercase text-gray-500 gap-4">
+            <p>&copy; 2025 Koravi Developers.</p>
+            <div class="flex gap-8">
+                <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms</a>
+            </div>
+            <p>Designed in Hubli</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/919740688903" class="fixed bottom-8 right-8 z-50 bg-white text-luxury-black p-4 rounded-full shadow-2xl hover:bg-luxury-gold hover:text-white transition-all duration-500">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+    </a>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('fs-menu');
+            menu.classList.toggle('translate-x-full');
+        }
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
